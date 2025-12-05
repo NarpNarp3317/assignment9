@@ -23,6 +23,9 @@ struct FClientInfo
 	FString PlayerPassword;
 };
 
+//Log
+DECLARE_LOG_CATEGORY_EXTERN(LoginSubsystem, All, All);
+
 UCLASS()
 class NUMBBALL_API ULogManagementSubsystem : public UGameInstanceSubsystem
 {
@@ -41,7 +44,7 @@ public:
 	// Check if account name already exists
 	bool DoesAccountExist(const FString& Account) const;
 	// Validate login attempt 
-	bool ValidateLogin(const FString& Account, const FString& Password) const;
+	bool IsLoginInfoValid(const FString& Account, const FString& Password) const;
 	// Get stored client info (if needed for gameplay)
 	bool GetClientInfo(int32 PlayerID, FClientInfo& OutInfo) const;
 };
