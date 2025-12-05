@@ -22,6 +22,7 @@ struct FClientInfo
 	FString PlayerID;
 	FString PlayerAccount;
 	FString PlayerPassword;
+	
 };
 
 UCLASS()
