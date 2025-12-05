@@ -18,24 +18,30 @@ USTRUCT()
 struct FClientInfo
 {
 	GENERATED_BODY()
-
-	FString PlayerID;
+	
 	FString PlayerAccount;
 	FString PlayerPassword;
-	
 };
 
 UCLASS()
 class NUMBBALL_API ULogManagementSubsystem : public UGameInstanceSubsystem
 {
 	GENERATED_BODY()
-
-
+protected:
 	//TMap<TObjectPtr<APlayerController>, FClientInfo> ClientInfoStorage;
-	TMap<int32, FClientInfo> ClientInfoStorage;
-
-	void RegisterNewClient(FClientInfo NewClientInfo);
+	//--> the pointer will be regenerated in the new level. so this wont do its job
 	
-	void TrySettingAccount(const FString& NewAccount);
-	void TrySettingPassword(const FString& NewPassword);
+	TMap<int32, FClientInfo> ClientInfoStorage;
+	//--> use id for the checkintg
+	//also, only stored on server, remains alive through all levels
+	
+public:
+	// Register a new account. Returns true if success, false if account exists
+	bool RegisterNewClient(int32 PlayerID, const FString& Account, const FString& Password);
+	// Check if account name already exists
+	bool DoesAccountExist(const FString& Account) const;
+	// Validate login attempt 
+	bool ValidateLogin(const FString& Account, const FString& Password) const;
+	// Get stored client info (if needed for gameplay)
+	bool GetClientInfo(int32 PlayerID, FClientInfo& OutInfo) const;
 };
